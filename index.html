@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lorenzio Kevin Wijaya | Information Systems & Data</title>
+<meta name="description" content="Portfolio of Lorenzio Kevin Wijaya, Information Systems student at Universitas Tarumanagara working as an SEO Manager and digital ads specialist, and building data analytics and business intelligence projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1b2a3d;
+    --navy-2: #24364d;
+    --yellow: #f6c344;
+    --yellow-soft: #fdf1cf;
+    --blue-bg: #cfe2e9;
+    --blue-row: #d9e9ef;
+    --grey-bg: #f2f3f4;
+    --white: #ffffff;
+    --ink: #1b2a3d;
+    --muted: #55606d;
+    --line: #e3e7eb;
+    --red: #d64545;
+    --green: #2f7d4f;
+    --radius: 10px;
+    --max: 1120px;
+    --shadow: 0 4px 18px rgba(27, 42, 61, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Poppins", system-ui, sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; font-size: 16px; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  section { padding: 80px 0; }
+  .bg-blue { background: var(--blue-bg); }
+  .bg-grey { background: var(--grey-bg); }
+  .center { text-align: center; }
+
+  h2.title { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+  h2.title.center { max-width: 760px; margin: 0 auto; }
+  .sub { color: var(--muted); font-size: 17px; margin-top: 14px; }
+  .sub.center { max-width: 640px; margin-left: auto; margin-right: auto; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--navy); color: #fff; font-weight: 600; font-size: 15px; padding: 12px 24px; border-radius: 4px; border: 2px solid var(--navy); transition: background .2s, transform .15s, color .2s; cursor: pointer; }
+  .btn:hover { background: var(--navy-2); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--navy); }
+  .btn-outline:hover { background: var(--navy); color: #fff; }
+  .btn-yellow { background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
+  .btn-yellow:hover { background: #f0b623; }
+  .btn-row { margin-top: 40px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  /* Badge */
+  .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--navy); color: var(--yellow); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 5px 12px; border-radius: 4px; }
+  .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 3px rgba(246,195,68,.3); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 3px rgba(246,195,68,.3); } 50% { box-shadow: 0 0 0 6px rgba(246,195,68,.08); } }
+
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 50; background: var(--navy); }
+  nav .wrap { height: 68px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 21px; letter-spacing: -0.01em; }
+  .logo-mark { width: 34px; height: 34px; border-radius: 8px; background: var(--yellow); color: var(--navy); display: grid; place-items: center; font-size: 15px; font-weight: 800; }
+  nav ul { list-style: none; display: flex; align-items: center; gap: 30px; }
+  nav ul a { color: #fff; font-size: 13.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .2s; }
+  nav ul a:hover, nav ul a.active { border-color: var(--yellow); }
+  .nav-cta { border: 1.5px solid #fff; padding: 8px 18px !important; border-radius: 3px; }
+  .nav-cta:hover { background: #fff; color: var(--navy); }
+  .menu-btn { display: none; background: none; border: 0; color: #fff; font-size: 26px; cursor: pointer; }
+
+  /* Hero */
+  .hero { padding: 64px 0 72px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(32px, 4.6vw, 48px); line-height: 1.2; font-weight: 700; margin-top: 18px; letter-spacing: -0.015em; }
+  .hero h1 .hl { position: relative; white-space: nowrap; }
+  .hero h1 .hl::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 12px; background: var(--yellow); opacity: .55; z-index: -1; border-radius: 2px; }
+  .hero p.lead { font-size: 19px; color: var(--muted); margin-top: 18px; max-width: 34em; }
+  .hero .btns { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero-visual { position: relative; height: 380px; }
+  .orbit { position: absolute; inset: 20px 40px; border: 2px dashed #b9cfd8; border-radius: 50%; }
+  .orbit-bg { position: absolute; inset: 60px 80px; background: var(--blue-bg); border-radius: 50%; }
+  .avatar { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 210px; height: 210px; border-radius: 50%; background: var(--navy); border: 6px solid #fff; box-shadow: var(--shadow); overflow: hidden; display: grid; place-items: center; color: var(--yellow); font-size: 64px; font-weight: 800; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .chip { position: absolute; background: #fff; border-radius: 30px; padding: 8px 14px 8px 8px; display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow); animation: float 5s ease-in-out infinite; }
+  .chip i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; color: #fff; }
+  .chip.c1 { top: 18px; left: 10px; } .chip.c1 i { background: #3776ab; }
+  .chip.c2 { top: 70px; right: 0; animation-delay: -1.5s; } .chip.c2 i { background: #e8a90c; }
+  .chip.c3 { bottom: 70px; left: 0; animation-delay: -3s; } .chip.c3 i { background: var(--green); }
+  .chip.c4 { bottom: 14px; right: 30px; animation-delay: -2.2s; } .chip.c4 i { background: var(--navy); }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+  /* Focus section (like country grid) */
+  .focus-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
+  .stat-panel { background: var(--navy); color: #fff; border-radius: 14px; padding: 36px; box-shadow: var(--shadow); }
+  .stat-panel h3 { font-size: 15px; font-weight: 600; color: var(--yellow); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 22px; }
+  .stat-row { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; border-top: 1px solid rgba(255,255,255,.14); }
+  .stat-row b { font-size: 36px; font-weight: 700; min-width: 128px; line-height: 1; }
+  .stat-row span { font-size: 14.5px; color: #c7d2dd; }
+  .focus-head { display: flex; align-items: center; gap: 12px; }
+  .crown { width: 36px; height: 36px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; border: 2px solid var(--navy); flex-shrink: 0; }
+  .focus-head h2 { font-size: 28px; font-weight: 700; }
+  .focus p.small { font-weight: 600; margin-top: 10px; }
+  .focus p.small span { display: block; font-weight: 500; font-size: 13px; color: var(--muted); }
+  .pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+  .pill { background: #fff; border-radius: 6px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; transition: transform .15s, box-shadow .2s; }
+  .pill:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .pill i { width: 24px; height: 24px; border-radius: 50%; background: var(--blue-bg); display: grid; place-items: center; flex-shrink: 0; }
+  .pill svg { width: 13px; height: 13px; stroke: var(--navy); }
+  .focus .btn { margin-top: 26px; }
+
+  /* Comparison-style table */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; }
+  .col-head { margin-left: 48px; text-align: center; font-weight: 700; font-size: 20px; padding: 12px; border-radius: 10px 10px 0 0; background: #e5e7ea; }
+  .col.featured .col-head { background: var(--yellow); display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .row { display: grid; grid-template-columns: 48px 1fr; }
+  .row .ic { display: grid; place-items: center; background: #fff; }
+  .row .tx { padding: 13px 22px; font-size: 15px; background: #fff; }
+  .row:nth-child(even) .tx { background: var(--blue-row); }
+  .row.top .tx { background: var(--navy) !important; color: #fff; font-weight: 700; font-size: 19px; text-align: center; }
+  .row.top .ic { background: #e5e7ea; }
+  .col.featured .row.top .ic { background: var(--yellow); }
+  .col { box-shadow: var(--shadow); border-radius: 10px; overflow: hidden; background: #fff; }
+  .col .col-head { margin-left: 0; border-radius: 0; }
+  .col .head-wrap { display: grid; grid-template-columns: 48px 1fr; }
+  .col .head-wrap .blank { background: #fff; }
+  .x { color: var(--red); font-weight: 700; font-size: 18px; }
+  .v { color: var(--green); font-weight: 700; font-size: 18px; }
+  .row .tx b { font-weight: 600; }
+
+  /* Feature cards */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .card { background: #fff; border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(27,42,61,.12); }
+  .card-top { display: flex; gap: 14px; align-items: flex-start; }
+  .icon { width: 46px; height: 46px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; flex-shrink: 0; }
+  .icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { font-size: 17px; font-weight: 600; line-height: 1.35; }
+  .card .kicker { font-size: 12px; font-weight: 600; color: #8a6a12; background: var(--yellow-soft); display: inline-block; padding: 2px 8px; border-radius: 3px; margin-bottom: 6px; }
+  .card p { font-size: 14.5px; color: var(--muted); margin-top: 12px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .tags span { font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 30px; background: var(--grey-bg); color: var(--navy); }
+  .card a.more { margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--navy); display: inline-flex; align-items: center; gap: 6px; border-bottom: 2px solid var(--yellow); align-self: flex-start; }
+
+  /* Skills carousel-like */
+  .skill-row { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 22px; align-items: center; margin-top: 48px; }
+  .skill { background: #fff; border-radius: 12px; padding: 28px; box-shadow: var(--shadow); }
+  .skill.main { background: var(--navy); color: #fff; padding: 34px; transform: scale(1.02); }
+  .skill-head { display: flex; gap: 14px; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .skill.main .skill-head { border-color: rgba(255,255,255,.18); }
+  .skill-head .icon { width: 50px; height: 50px; }
+  .skill.main .skill-head .icon { background: var(--yellow); }
+  .skill.main .skill-head .icon svg { stroke: var(--navy); }
+  .skill h3 { font-size: 20px; font-weight: 700; line-height: 1.25; }
+  .skill-head small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
+  .skill.main .skill-head small { color: #c7d2dd; }
+  .skill h4 { font-size: 13.5px; font-weight: 600; margin: 18px 0 8px; }
+  .skill ul { list-style: none; }
+  .skill li { font-size: 14px; padding: 4px 0 4px 26px; position: relative; }
+  .skill li::before { content: "✓"; position: absolute; left: 0; top: 5px; width: 17px; height: 17px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 10px; display: grid; place-items: center; font-weight: 700; }
+  .skill.main li::before { background: var(--yellow); color: var(--navy); }
+  .skill .foot { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .skill.main .foot { border-color: rgba(255,255,255,.18); color: #c7d2dd; }
+
+  /* Journey */
+  .journey-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+  .illus { position: relative; background: #fff; border-radius: 16px; padding: 30px; box-shadow: var(--shadow); }
+  .illus .bar { display: flex; align-items: flex-end; gap: 12px; height: 180px; padding: 0 6px; border-bottom: 2px solid var(--line); }
+  .illus .bar div { flex: 1; background: var(--blue-bg); border-radius: 6px 6px 0 0; transition: height 1s ease; }
+  .illus .bar div.hi { background: var(--yellow); }
+  .illus .bar div.nv { background: var(--navy); }
+  .illus .cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; font-size: 13px; color: var(--muted); }
+  .illus .cap b { color: var(--ink); font-size: 15px; display: block; }
+  .illus .float { position: absolute; top: -18px; right: -14px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px; box-shadow: var(--shadow); }
+  .illus .float span { color: var(--yellow); }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
+  .step { background: #fff; border-radius: var(--radius); padding: 20px; display: flex; gap: 14px; align-items: flex-start; }
+  .step .icon { width: 40px; height: 40px; }
+  .step .icon svg { width: 19px; height: 19px; }
+  .step h4 { font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+  .step .when { font-size: 12px; font-weight: 600; color: #8a6a12; }
+  .step p { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+
+  /* Experience */
+  .exp-grid { display: grid; grid-template-columns: 0.9fr 1.4fr; gap: 32px; margin-top: 48px; align-items: start; }
+  .role-card { background: var(--navy); color: #fff; border-radius: 14px; padding: 34px; position: sticky; top: 96px; box-shadow: var(--shadow); }
+  .role-card .badge { background: var(--yellow); color: var(--navy); }
+  .role-card .badge .dot { background: var(--navy); box-shadow: none; animation: none; }
+  .role-card h3 { font-size: 26px; font-weight: 700; line-height: 1.25; margin-top: 18px; }
+  .role-card .company { color: var(--yellow); font-weight: 600; margin-top: 6px; }
+  .role-card p { color: #d3dce5; font-size: 15px; margin-top: 16px; }
+  .role-card p b { color: #fff; font-weight: 600; }
+  .role-meta { list-style: none; margin: 20px 0 26px; border-top: 1px solid rgba(255,255,255,.15); }
+  .role-meta li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.15); font-size: 14px; display: flex; gap: 12px; }
+  .role-meta span { color: #9fb0c2; min-width: 70px; }
+  .resp { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .resp .step h4 { font-size: 16px; }
+
+  /* Highlight banner */
+  .banner-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .quote-card { background: var(--navy); color: #fff; border-radius: 14px; padding: 36px; position: relative; overflow: hidden; }
+  .quote-card::after { content: ""; position: absolute; right: -60px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,.06); border: 2px solid rgba(246,195,68,.35); }
+  .quote-card .who { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; }
+  .quote-card .who span { font-size: 13px; color: #c7d2dd; font-weight: 400; }
+  .quote-card p { margin-top: 16px; font-size: 16px; color: #e6ecf2; position: relative; z-index: 1; }
+  .quote-card p b { color: var(--yellow); }
+  .dots { display: flex; gap: 6px; margin-top: 22px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.35); }
+  .dots i:first-child { background: #fff; }
+
+  /* FAQ */
+  .faq { max-width: 820px; margin: 44px auto 0; }
+  .faq details { background: #fff; border-radius: 8px; margin-bottom: 12px; box-shadow: 0 1px 0 var(--line); overflow: hidden; }
+  .faq summary { list-style: none; cursor: pointer; padding: 18px 22px; font-weight: 600; font-size: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; transition: transform .2s; }
+  .faq details[open] summary::after { content: "–"; background: var(--yellow); color: var(--navy); }
+  .faq details p { padding: 0 22px 20px; color: var(--muted); font-size: 15px; }
+
+  /* Contact */
+  .contact { background: var(--navy); color: #fff; text-align: center; }
+  .contact h2 { color: #fff; }
+  .contact .sub { color: #c7d2dd; }
+  .contact .btn-outline { color: #fff; border-color: #fff; }
+  .contact .btn-outline:hover { background: #fff; color: var(--navy); }
+  footer { background: #142030; color: #93a1b0; font-size: 13.5px; padding: 26px 0; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .chip, .badge .dot { animation: none; } html { scroll-behavior: auto; } }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero-grid, .focus-grid, .journey-grid, .banner-grid { grid-template-columns: 1fr; }
+    .hero-visual { max-width: 460px; margin: 0 auto; width: 100%; }
+    .compare { grid-template-columns: 1fr; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .role-card { position: static; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .skill-row { grid-template-columns: 1fr; }
+    .skill.main { transform: none; }
+  }
+  @media (max-width: 760px) {
+    nav ul { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--navy); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0 16px; }
+    nav ul.open { display: flex; }
+    nav ul a { display: block; padding: 12px 24px; border: 0; }
+    .nav-cta { margin: 8px 24px 0; text-align: center; }
+    .menu-btn { display: block; }
+    .cards, .pills, .steps, .resp { grid-template-columns: 1fr; }
+    .pills { grid-template-columns: 1fr 1fr; }
+    section { padding: 60px 0; }
+    .hero h1 .hl { white-space: normal; }
+    .hero-visual { height: 330px; }
+    .avatar { width: 170px; height: 170px; font-size: 52px; }
+    .illus .cap { gap: 10px; font-size: 12px; }
+    .illus .float { right: 12px; }
+    .illus .cap b { font-size: 13.5px; }
+    .quote-card .who { flex-wrap: wrap; gap: 4px 10px; }
+    .quote-card .who span { flex-basis: 100%; }
+    .stat-row b { min-width: 100px; font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></symbol>
+  <symbol id="i-cluster" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="17" cy="6" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M8.3 8.2 10.5 15M15 7.6l-2.2 7.2M8.5 7h6"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 4v16"/><path d="M12 6a3 3 0 0 0-5.7-1.3A3 3 0 0 0 4 9a3 3 0 0 0 0 5 3 3 0 0 0 3 4.5A3 3 0 0 0 12 18"/><path d="M12 6a3 3 0 0 1 5.7-1.3A3 3 0 0 1 20 9a3 3 0 0 1 0 5 3 3 0 0 1-3 4.5A3 3 0 0 1 12 18"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9h16l-1.5-5h-13z"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-ads" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.5h11L21 7H6.2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="logo-mark">LK</span>Lorenzio</a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <ul id="menu">
+      <li><a href="#focus">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#thesis">Thesis</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span>Open to graduate research</span>
+      <h1>Turning raw data into <span class="hl">clear decisions</span> for real organisations</h1>
+      <p class="lead">I'm Lorenzio Kevin Wijaya, an Information Systems student at Universitas Tarumanagara. I work as an SEO Manager handling digital ads, and I build data warehouses, clustering models and dashboards that people actually use.</p>
+      <div class="btns">
+        <a href="#projects" class="btn">See my projects</a>
+        <a href="https://github.com/Kevinw-05" target="_blank" rel="noopener" class="btn btn-outline">GitHub profile</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbit"></div>
+      <div class="orbit-bg"></div>
+      <div class="avatar"><img src="photo.jpg" alt="" onerror="this.remove()">LK</div>
+      <div class="chip c1"><i>Py</i>Python</div>
+      <div class="chip c2"><i>BI</i>Power BI</div>
+      <div class="chip c3"><i>K</i>K-Means</div>
+      <div class="chip c4"><i>Ad</i>SEO &amp; Google Ads</div>
+    </div>
+  </div>
+</header>
+
+<!-- FOCUS -->
+<section id="focus" class="bg-blue focus">
+  <div class="wrap focus-grid">
+    <div class="stat-panel reveal">
+      <h3>At a glance</h3>
+      <div class="stat-row"><b>3,000+</b><span>hours of work experience alongside my studies</span></div>
+      <div class="stat-row"><b>7th</b><span>semester, B.S. Information Systems</span></div>
+      <div class="stat-row"><b>1</b><span>journal article in preparation from my thesis</span></div>
+      <div class="stat-row"><b>SEO</b><span>Manager handling digital ads at PT. Buana Baru Jaya</span></div>
+    </div>
+    <div class="reveal">
+      <div class="focus-head">
+        <span class="crown"><svg width="18" height="18" fill="none" stroke="#1b2a3d" stroke-width="2"><use href="#i-star"/></svg></span>
+        <h2>What I work on</h2>
+      </div>
+      <p class="small">Where information systems, data and digital marketing meet:<span>From search rankings and ad campaigns to dashboards people can act on</span></p>
+      <div class="pills">
+        <div class="pill"><i><svg fill="none" stroke-width="2"><use href="#i-search"/></svg></i>SEO</div>
+        <div class="pill"><i><svg fill="none" stroke-width="2"><use href="#i-ads"/></svg></i>Google Ads</div>
+        <div class="pill"><i><svg fill="none" stroke-width="2"><use href="#i-cart"/></svg></i>E-commerce</div>
+        <div class="pill"><i><svg fill="none" stroke-width="2"><use href="#i-db"/></svg></i>Data Warehousing</div>
+        <div class="pill"><i><svg fill="none" stroke-width="2"><use href="#i-cluster"/></svg></i>Clustering</div>
+        <div class="pill"><i><svg fill="none" stroke-width="2"><use href="#i-chart"/></svg></i>Business Intelligence</div>
+        <div class="pill"><i><svg fill="none" stroke-width="2"><use href="#i-brain"/></svg></i>Machine Learning</div>
+        <div class="pill"><i><svg fill="none" stroke-width="2"><use href="#i-layers"/></svg></i>Dashboard Design</div>
+        <div class="pill"><i><svg fill="none" stroke-width="2"><use href="#i-paper"/></svg></i>Applied Research</div>
+        <div class="pill"><i><svg fill="none" stroke-width="2"><use href="#i-phone"/></svg></i>Mobile Apps</div>
+        <div class="pill"><i><svg fill="none" stroke-width="2"><use href="#i-store"/></svg></i>Digital Business</div>
+        <div class="pill"><i><svg fill="none" stroke-width="2"><use href="#i-cube"/></svg></i>Blockchain</div>
+      </div>
+      <a href="#experience" class="btn">See my experience</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="bg-grey">
+  <div class="wrap">
+    <h2 class="title center reveal">Professional experience</h2>
+    <p class="sub center reveal">Growing an industrial supplier's online presence through search, paid ads and its website.</p>
+    <div class="exp-grid">
+      <div class="role-card reveal">
+        <span class="badge"><span class="dot"></span>Current role</span>
+        <h3>SEO Manager &amp; Digital Ads</h3>
+        <div class="company">PT. Buana Baru Jaya</div>
+        <p>Lifting-equipment supplier in Jakarta (hoists, chain blocks, electric winches and more). I manage the company website <b>buanabarujaya.com</b>, its search visibility and its Google Ads.</p>
+        <ul class="role-meta">
+          <li><span>Focus</span>SEO · Google Ads · Website</li>
+          <li><span>Platform</span>WordPress · Yoast · WooCommerce</li>
+        </ul>
+        <a href="https://buanabarujaya.com" target="_blank" rel="noopener" class="btn btn-yellow">Visit the website</a>
+      </div>
+      <div class="resp">
+        <div class="step reveal"><span class="icon"><svg><use href="#i-search"/></svg></span><div><h4>Technical &amp; on-page SEO</h4><p>Restructuring site links, cleaning up pages and optimising content so product pages compete for transactional keywords.</p></div></div>
+        <div class="step reveal"><span class="icon"><svg><use href="#i-paper"/></svg></span><div><h4>Keyword &amp; content strategy</h4><p>Planning long-tail keyword articles, expanding or merging thin content, and benchmarking against competitors.</p></div></div>
+        <div class="step reveal"><span class="icon"><svg><use href="#i-ads"/></svg></span><div><h4>Google Ads management</h4><p>Running lean, well-targeted search campaigns within a strict daily budget, focused on genuinely interested buyers.</p></div></div>
+        <div class="step reveal"><span class="icon"><svg><use href="#i-cart"/></svg></span><div><h4>Website &amp; e-commerce</h4><p>Developing the site into an online store and handling incoming orders as the store admin.</p></div></div>
+        <div class="step reveal"><span class="icon"><svg><use href="#i-chat"/></svg></span><div><h4>Customer conversion</h4><p>Setting up a 24/7 WhatsApp contact flow across the marketing team and a website chatbot for product questions.</p></div></div>
+        <div class="step reveal"><span class="icon"><svg><use href="#i-brief"/></svg></span><div><h4>Proposals for management</h4><p>Writing proposals that compare options and costs for the board of directors before new investments.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THESIS (comparison-style) -->
+<section id="thesis">
+  <div class="wrap">
+    <h2 class="title center reveal">Featured research: from manual records to data-driven farm management</h2>
+    <p class="sub center reveal">My undergraduate thesis at PT. Amana Albaroqh Farm: a dashboard for monitoring goat weight growth, with K-Means clustering to segment performance.</p>
+    <div class="compare">
+      <div class="col reveal">
+        <div class="head-wrap"><div class="blank"></div><div class="col-head">The problem</div></div>
+        <div class="row top"><div class="ic"><span class="x">✕</span></div><div class="tx">Before</div></div>
+        <div class="row"><div class="ic"><span class="x">✕</span></div><div class="tx">Weight records scattered and hard to compare</div></div>
+        <div class="row"><div class="ic"><span class="x">✕</span></div><div class="tx">No quick view of growth performance over time</div></div>
+        <div class="row"><div class="ic"><span class="x">✕</span></div><div class="tx">Hard to tell which animals are under-performing</div></div>
+        <div class="row"><div class="ic"><span class="x">✕</span></div><div class="tx">Decisions rely on intuition rather than data</div></div>
+      </div>
+      <div class="col featured reveal">
+        <div class="head-wrap"><div class="blank"></div><div class="col-head"><svg width="20" height="20" fill="none" stroke="#1b2a3d" stroke-width="2"><use href="#i-star"/></svg>My solution</div></div>
+        <div class="row top"><div class="ic"><span class="v">✓</span></div><div class="tx">After</div></div>
+        <div class="row"><div class="ic"><span class="v">✓</span></div><div class="tx">A <b>data warehouse</b> that consolidates livestock records</div></div>
+        <div class="row"><div class="ic"><span class="v">✓</span></div><div class="tx">A <b>monitoring dashboard</b> for weight-growth trends</div></div>
+        <div class="row"><div class="ic"><span class="v">✓</span></div><div class="tx"><b>K-Means segmentation</b> of animals by performance</div></div>
+        <div class="row"><div class="ic"><span class="v">✓</span></div><div class="tx">A basis for <b>data-driven</b> management decisions</div></div>
+      </div>
+    </div>
+    <div class="btn-row reveal">
+      <a href="#contact" class="btn">Ask me about this project</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="bg-grey">
+  <div class="wrap">
+    <h2 class="title center reveal">Projects that take data from raw records to real insight</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-top"><span class="icon"><svg><use href="#i-cluster"/></svg></span><div><span class="kicker">Thesis</span><h3>Livestock Monitoring Dashboard</h3></div></div>
+        <p>Data warehouse, K-Means segmentation and a monitoring dashboard for goat weight growth at PT. Amana Albaroqh Farm.</p>
+        <div class="tags"><span>Python</span><span>K-Means</span><span>Data Warehouse</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="icon"><svg><use href="#i-chart"/></svg></span><div><span class="kicker">Business Intelligence</span><h3>E-commerce Order Fulfillment Dashboard</h3></div></div>
+        <p>Group project: a Power BI prototype analysing order-fulfillment data from an e-commerce dataset to surface delivery and operational insights.</p>
+        <div class="tags"><span>Power BI</span><span>Data Modeling</span><span>KPI Design</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="icon"><svg><use href="#i-brain"/></svg></span><div><span class="kicker">Machine Learning</span><h3>Customer Churn Prediction</h3></div></div>
+        <p>Case study for the BNSP Data Scientist (Ilmuwan Data) certification: predicting which customers are likely to churn, from data preparation to evaluation.</p>
+        <div class="tags"><span>Python</span><span>Classification</span><span>Evaluation</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="icon"><svg><use href="#i-store"/></svg></span><div><span class="kicker">Digital Business</span><h3>SehatKos</h3></div></div>
+        <p>A subscription-based healthy catering concept for university students living in boarding houses (kos), built for the Digital Entrepreneurship course.</p>
+        <div class="tags"><span>Business Model</span><span>Market Research</span></div>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="icon"><svg><use href="#i-phone"/></svg></span><div><span class="kicker">Mobile Development</span><h3>Flutter Mobile Apps</h3></div></div>
+        <p>Mobile applications built in Dart and Flutter for the Mobile Programming course, including midterm and final projects.</p>
+        <div class="tags"><span>Dart</span><span>Flutter</span></div>
+        <a class="more" href="https://github.com/Kevinw-05/projectuts" target="_blank" rel="noopener">View repo →</a>
+      </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="icon"><svg><use href="#i-cube"/></svg></span><div><span class="kicker">Blockchain</span><h3>ICP Blockchain Workshop</h3></div></div>
+        <p>Hands-on work from a workshop on building on the Internet Computer Protocol (ICP) using Rust.</p>
+        <div class="tags"><span>Rust</span><span>ICP</span></div>
+        <a class="more" href="https://github.com/Kevinw-05/workshopicp" target="_blank" rel="noopener">View repo →</a>
+      </article>
+    </div>
+    <div class="btn-row reveal"><a href="https://github.com/Kevinw-05?tab=repositories" target="_blank" rel="noopener" class="btn">See all repositories</a></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <h2 class="title center reveal">My toolbox</h2>
+    <div class="skill-row">
+      <div class="skill reveal">
+        <div class="skill-head"><span class="icon"><svg><use href="#i-code"/></svg></span><div><h3>Programming</h3><small>Building the tools</small></div></div>
+        <h4>Languages</h4>
+        <ul><li>Python</li><li>Dart / Flutter</li><li>C++</li><li>Rust</li></ul>
+        <div class="foot">Used across coursework and workshops</div>
+      </div>
+      <div class="skill main reveal">
+        <div class="skill-head"><span class="icon"><svg><use href="#i-db"/></svg></span><div><h3>Data &amp; Analytics</h3><small>My main focus</small></div></div>
+        <h4>Modeling &amp; analysis</h4>
+        <ul><li>Data warehouse design</li><li>K-Means clustering</li><li>Classification models</li></ul>
+        <h4>Visualisation</h4>
+        <ul><li>Power BI dashboards</li><li>Monitoring &amp; KPI dashboards</li></ul>
+        <div class="foot">Applied in my thesis and BI projects</div>
+      </div>
+      <div class="skill reveal">
+        <div class="skill-head"><span class="icon"><svg><use href="#i-search"/></svg></span><div><h3>Digital Marketing</h3><small>Used every day at work</small></div></div>
+        <h4>Search &amp; ads</h4>
+        <ul><li>Technical &amp; on-page SEO</li><li>Keyword research &amp; content</li><li>Google Ads campaigns</li></ul>
+        <h4>Web</h4>
+        <ul><li>WordPress, Yoast &amp; WooCommerce</li></ul>
+        <div class="foot">Applied as SEO Manager at PT. Buana Baru Jaya</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey" class="bg-grey">
+  <div class="wrap journey-grid">
+    <div class="illus reveal" aria-hidden="true">
+      <div class="float">Growth <span>↑</span></div>
+      <div class="bar"><div style="height:30%"></div><div style="height:45%"></div><div class="nv" style="height:58%"></div><div style="height:52%"></div><div class="nv" style="height:72%"></div><div class="hi" style="height:92%"></div></div>
+      <div class="cap"><div><b>Education</b>Information Systems</div><div><b>Experience</b>SEO &amp; Ads</div><div><b>Next</b>Graduate research</div></div>
+    </div>
+    <div class="reveal">
+      <h2 class="title">Education &amp; experience</h2>
+      <div class="steps">
+        <div class="step"><span class="icon"><svg><use href="#i-cap"/></svg></span><div><div class="when">Present</div><h4>B.S. Information Systems</h4><p>Universitas Tarumanagara, Jakarta. 7th semester.</p></div></div>
+        <div class="step"><span class="icon"><svg><use href="#i-paper"/></svg></span><div><div class="when">2026</div><h4>Undergraduate thesis</h4><p>Livestock monitoring dashboard with K-Means clustering.</p></div></div>
+        <div class="step"><span class="icon"><svg><use href="#i-brief"/></svg></span><div><div class="when">Present</div><h4>SEO Manager &amp; Digital Ads</h4><p>PT. Buana Baru Jaya. Part of 3,000+ hours of work experience alongside my studies.</p></div></div>
+        <div class="step"><span class="icon"><svg><use href="#i-award"/></svg></span><div><div class="when">Next</div><h4>Graduate study</h4><p>Preparing for a research-based Master's or PhD in Computer Science.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOAL BANNER -->
+<section>
+  <div class="wrap banner-grid">
+    <div class="quote-card reveal">
+      <div class="who">Research goal <span>Computer Science</span></div>
+      <p>I want to go deeper into how <b>data systems and machine learning</b> can help organisations make better decisions, and to pursue that through <b>research-based graduate study</b>.</p>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+    <div class="reveal">
+      <h2 class="title">From a farm dashboard to research questions</h2>
+      <p class="sub">My thesis showed me how much value is hidden in everyday operational data. I'm now turning that work into a journal article and looking for opportunities to keep exploring this area.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="bg-blue">
+  <div class="wrap">
+    <h2 class="title center reveal">Quick questions</h2>
+    <div class="faq reveal">
+      <details open><summary>What am I looking for?</summary><p>Research-based graduate opportunities in Computer Science, research collaborations, and data, BI or digital marketing projects where I can apply what I've built.</p></details>
+      <details><summary>What do I do professionally?</summary><p>I work as an SEO Manager handling digital ads at PT. Buana Baru Jaya, a lifting-equipment supplier. I manage the company website's SEO, its Google Ads campaigns and its development into an online store.</p></details>
+      <details><summary>Where do I study?</summary><p>I study Information Systems at Universitas Tarumanagara in Jakarta, Indonesia, and I'm currently in my 7th semester.</p></details>
+      <details><summary>What is my thesis about?</summary><p>A dashboard for monitoring goat weight-growth performance at PT. Amana Albaroqh Farm, built on a data warehouse and using K-Means clustering to segment animals by performance.</p></details>
+      <details><summary>Can I see my code?</summary><p>Yes. My public repositories are on GitHub at github.com/Kevinw-05. The thesis dashboard code is kept private for now, out of respect for the partner company's data.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2 class="title center reveal">Let's work together</h2>
+    <p class="sub center reveal">Open to research collaborations, graduate opportunities, and data or SEO projects.</p>
+    <div class="btn-row reveal">
+      <a href="https://github.com/Kevinw-05" target="_blank" rel="noopener" class="btn btn-yellow">Visit my GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year"></span> Lorenzio Kevin Wijaya</span>
+    <span>Built with HTML &amp; CSS · Hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const menu = document.getElementById('menu');
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  const links = [...menu.querySelectorAll('a[href^="#"]')];
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+</script>
+</body>
+</html>

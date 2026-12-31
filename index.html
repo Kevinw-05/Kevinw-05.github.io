@@ -227,10 +227,68 @@
   footer { background: #142030; color: #93a1b0; font-size: 13.5px; padding: 26px 0; }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
+  /* Profile (futuristic) */
+  .profile { position: relative; overflow: hidden; background: radial-gradient(ellipse at 30% 40%, #13294a 0%, #0a1322 60%, #070d18 100%); color: #e8eef6; padding: 100px 0; }
+  .fx-grid { position: absolute; inset: -40px; background-image: linear-gradient(rgba(92,225,230,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(92,225,230,.07) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at 35% 50%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at 35% 50%, #000 30%, transparent 75%); animation: gridmove 18s linear infinite; }
+  @keyframes gridmove { to { transform: translate(44px, 44px); } }
+  .profile-grid { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: center; }
+  .holo { position: relative; height: 560px; display: grid; place-items: end center; }
+  .holo .ring { position: absolute; left: 50%; top: 44%; border-radius: 50%; transform: translate(-50%, -50%) scale(.6); opacity: 0; transition: transform 1.2s cubic-bezier(.2,.8,.2,1), opacity 1s ease; }
+  .holo .r1 { width: 400px; height: 400px; border: 1.5px solid rgba(92,225,230,.35); }
+  .holo .r2 { width: 470px; height: 470px; border: 2px dashed rgba(246,195,68,.35); transition-delay: .15s; }
+  .holo .r3 { width: 330px; height: 330px; border: 1px solid rgba(255,255,255,.12); border-top-color: #5ce1e6; border-right-color: #5ce1e6; transition-delay: .3s; }
+  .holo .glow { position: absolute; left: 50%; top: 46%; width: 340px; height: 340px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(92,225,230,.28) 0%, rgba(246,195,68,.10) 45%, transparent 70%); filter: blur(10px); opacity: 0; transition: opacity 1.4s ease .2s; }
+  .portrait { position: relative; z-index: 2; width: 380px; max-width: 92%; height: auto; filter: blur(8px); opacity: 0; transform: translateY(70px) scale(.96); transition: transform 1.3s cubic-bezier(.2,.8,.2,1) .25s, opacity 1.1s ease .25s, filter 1.3s ease .25s; }
+  .holo .scan { position: absolute; z-index: 3; left: 12%; right: 12%; height: 2px; top: 8%; background: linear-gradient(90deg, transparent, #5ce1e6, transparent); box-shadow: 0 0 14px #5ce1e6; opacity: 0; }
+  .holo .corner { position: absolute; z-index: 3; width: 26px; height: 26px; border: 2px solid #f6c344; opacity: 0; transition: opacity .6s ease 1s, transform .6s ease 1s; }
+  .corner.tl { left: 8%; top: 6%; border-right: 0; border-bottom: 0; transform: translate(-10px,-10px); }
+  .corner.tr { right: 8%; top: 6%; border-left: 0; border-bottom: 0; transform: translate(10px,-10px); }
+  .corner.bl { left: 8%; bottom: 4%; border-right: 0; border-top: 0; transform: translate(-10px,10px); }
+  .corner.br { right: 8%; bottom: 4%; border-left: 0; border-top: 0; transform: translate(10px,10px); }
+  .hud { position: absolute; z-index: 4; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 12px; letter-spacing: .06em; color: #cfe9ff; background: rgba(10,19,34,.72); border: 1px solid rgba(92,225,230,.4); backdrop-filter: blur(6px); padding: 8px 12px; border-radius: 6px; opacity: 0; transform: translateX(-16px); transition: opacity .7s ease, transform .7s ease; }
+  .hud b { color: #5ce1e6; font-weight: 600; margin-right: 6px; }
+  .hud .live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; margin-right: 8px; box-shadow: 0 0 8px #4ade80; animation: pulse2 1.6s infinite; }
+  @keyframes pulse2 { 50% { opacity: .35; } }
+  .hud.h1 { left: 0; top: 18%; transition-delay: 1.2s; }
+  .hud.h2 { right: 0; top: 40%; transform: translateX(16px); transition-delay: 1.4s; }
+  .hud.h3 { left: 4%; bottom: 14%; transition-delay: 1.6s; }
+  .profile.in .ring { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .profile.in .r1 { animation: spin 26s linear infinite 1.2s; }
+  .profile.in .r2 { animation: spinr 40s linear infinite 1.2s; }
+  .profile.in .r3 { animation: spin 9s linear infinite 1.2s; }
+  @keyframes spin { from { transform: translate(-50%,-50%) rotate(0); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+  @keyframes spinr { from { transform: translate(-50%,-50%) rotate(0); } to { transform: translate(-50%,-50%) rotate(-360deg); } }
+  .profile.in .glow { opacity: 1; }
+  .profile.in .portrait { opacity: 1; transform: none; filter: blur(0); }
+  .profile.in .scan { animation: scan 3.2s ease-in-out 1s infinite; }
+  @keyframes scan { 0% { top: 8%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 88%; opacity: 0; } }
+  .profile.in .corner, .profile.in .hud { opacity: 1; transform: none; }
+  .pf-kicker { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; color: #5ce1e6; font-size: 13px; letter-spacing: .18em; }
+  .profile h2 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.1; font-weight: 800; margin-top: 12px; letter-spacing: -0.02em; }
+  .profile h2 span { background: linear-gradient(90deg, #f6c344, #5ce1e6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .roles { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 17px; color: #f6c344; margin-top: 14px; min-height: 28px; }
+  .roles .cur { display: inline-block; width: 9px; height: 19px; background: #5ce1e6; vertical-align: -3px; margin-left: 3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .pf-bio { color: #b9c7d6; font-size: 16.5px; margin-top: 18px; max-width: 36em; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+  .meta div { background: rgba(255,255,255,.04); border: 1px solid rgba(92,225,230,.18); border-radius: 10px; padding: 14px 16px; backdrop-filter: blur(6px); transition: border-color .25s, transform .25s, background .25s; }
+  .meta div:hover { border-color: #5ce1e6; transform: translateY(-3px); background: rgba(92,225,230,.07); }
+  .meta small { display: block; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 11px; letter-spacing: .12em; color: #5ce1e6; text-transform: uppercase; }
+  .meta b { display: block; font-size: 15px; font-weight: 600; margin-top: 4px; color: #fff; line-height: 1.35; }
+  .counters { display: flex; gap: 36px; margin-top: 30px; flex-wrap: wrap; }
+  .counters > div > b { font-size: 34px; font-weight: 800; color: #fff; line-height: 1; }
+  .counters > div > b i { font-style: normal; color: #f6c344; }
+  .counters > div > span { display: block; font-size: 13px; color: #8fa3b8; margin-top: 4px; }
+  .pf-btns { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .btn-neon { background: transparent; color: #5ce1e6; border-color: #5ce1e6; box-shadow: 0 0 0 rgba(92,225,230,0); }
+  .btn-neon:hover { background: rgba(92,225,230,.1); color: #fff; box-shadow: 0 0 22px rgba(92,225,230,.35); }
+  .pf-item { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--d, 0) * 120ms + 300ms); }
+  .profile.in .pf-item { opacity: 1; transform: none; }
+
   /* Reveal */
   .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
   .reveal.show { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .chip, .badge .dot { animation: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .reveal, .pf-item, .holo .ring, .holo .glow, .portrait, .corner, .hud { opacity: 1 !important; transform: none !important; transition: none !important; } .portrait { filter: none !important; } .chip, .badge .dot, .fx-grid, .ring, .scan { animation: none !important; } html { scroll-behavior: auto; } }
 
   /* Responsive */
   @media (max-width: 960px) {
@@ -242,6 +300,8 @@
     .cards { grid-template-columns: 1fr 1fr; }
     .skill-row { grid-template-columns: 1fr; }
     .skill.main { transform: none; }
+    .profile-grid { grid-template-columns: 1fr; gap: 40px; }
+    .holo { height: 500px; max-width: 480px; margin: 0 auto; width: 100%; }
   }
   @media (max-width: 760px) {
     nav ul { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--navy); flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0 16px; }
@@ -261,6 +321,13 @@
     .quote-card .who { flex-wrap: wrap; gap: 4px 10px; }
     .quote-card .who span { flex-basis: 100%; }
     .stat-row b { min-width: 100px; font-size: 32px; }
+    .profile { padding: 70px 0; }
+    .holo { height: 430px; }
+    .holo .r1 { width: 300px; height: 300px; } .holo .r2 { width: 350px; height: 350px; } .holo .r3 { width: 250px; height: 250px; } .holo .glow { width: 260px; height: 260px; }
+    .portrait { width: 300px; }
+    .hud { font-size: 10.5px; padding: 6px 9px; }
+    .meta { grid-template-columns: 1fr; }
+    .counters { gap: 24px; }
   }
 </style>
 </head>
@@ -293,7 +360,7 @@
     <a href="#top" class="logo"><span class="logo-mark">LK</span>Lorenzio</a>
     <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
     <ul id="menu">
-      <li><a href="#focus">About</a></li>
+      <li><a href="#profile">Profile</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#thesis">Thesis</a></li>
       <li><a href="#projects">Projects</a></li>
@@ -318,7 +385,7 @@
     <div class="hero-visual" aria-hidden="true">
       <div class="orbit"></div>
       <div class="orbit-bg"></div>
-      <div class="avatar"><img src="photo.svg" alt="Lorenzio Kevin Wijaya" onerror="this.remove()">LK</div>
+      <div class="avatar">LK</div>
       <div class="chip c1"><i>Py</i>Python</div>
       <div class="chip c2"><i>BI</i>Power BI</div>
       <div class="chip c3"><i>K</i>K-Means</div>
@@ -326,6 +393,46 @@
     </div>
   </div>
 </header>
+
+<!-- PROFILE -->
+<section id="profile" class="profile">
+  <div class="fx-grid" aria-hidden="true"></div>
+  <div class="wrap profile-grid">
+    <div class="holo">
+      <div class="glow"></div>
+      <div class="ring r2"></div>
+      <div class="ring r1"></div>
+      <div class="ring r3"></div>
+      <img class="portrait" src="profile.svg" alt="Lorenzio Kevin Wijaya" width="420" height="588">
+      <div class="scan" aria-hidden="true"></div>
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="hud h1"><span class="live"></span>Open to research</div>
+      <div class="hud h2"><b>ROLE</b>SEO Manager</div>
+      <div class="hud h3"><b>FOCUS</b>Data · BI · SEO</div>
+    </div>
+    <div class="profile-info">
+      <div class="pf-item pf-kicker" style="--d:0">// PROFILE</div>
+      <h2 class="pf-item" style="--d:1">Lorenzio Kevin <span>Wijaya</span></h2>
+      <p class="pf-item roles" style="--d:2"><span id="typed">Information Systems Student</span><span class="cur"></span></p>
+      <p class="pf-item pf-bio" style="--d:3">An Information Systems student at Universitas Tarumanagara who works where data meets business. By day I grow an industrial supplier's search visibility and ad performance; in my research I turn raw operational data into dashboards and clustering models that support better decisions.</p>
+      <div class="pf-item meta" style="--d:4">
+        <div><small>Education</small><b>B.S. Information Systems, Universitas Tarumanagara</b></div>
+        <div><small>Current role</small><b>SEO Manager &amp; Digital Ads, PT. Buana Baru Jaya</b></div>
+        <div><small>Research</small><b>K-Means segmentation on a data warehouse</b></div>
+        <div><small>Next step</small><b>Research-based graduate study in Computer Science</b></div>
+      </div>
+      <div class="pf-item counters" style="--d:5">
+        <div><b><span class="count" data-to="3000">0</span><i>+</i></b><span>hours of work experience</span></div>
+        <div><b><span class="count" data-to="7">0</span><i>th</i></b><span>semester</span></div>
+        <div><b><span class="count" data-to="6">0</span></b><span>selected projects</span></div>
+      </div>
+      <div class="pf-item pf-btns" style="--d:6">
+        <a href="#experience" class="btn btn-yellow">View my experience</a>
+        <a href="https://github.com/Kevinw-05" target="_blank" rel="noopener" class="btn btn-neon">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- FOCUS -->
 <section id="focus" class="bg-blue focus">
@@ -575,6 +682,27 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+  const prof = document.getElementById('profile');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const runCounters = () => document.querySelectorAll('.count').forEach(el => {
+    const to = +el.dataset.to, t0 = performance.now(), dur = 1600;
+    const step = now => { const p = Math.min((now - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US'); if (p < 1) requestAnimationFrame(step); };
+    reduce ? el.textContent = to.toLocaleString('en-US') : requestAnimationFrame(step);
+  });
+  const roles = ['Information Systems Student', 'SEO Manager & Digital Ads', 'Data & BI Enthusiast', 'Future CS Researcher'];
+  const typed = document.getElementById('typed');
+  let ri = 0, ci = roles[0].length, del = true;
+  const typeLoop = () => {
+    const word = roles[ri];
+    if (del) { ci--; if (ci <= 0) { del = false; ri = (ri + 1) % roles.length; } }
+    else { ci++; if (ci >= roles[ri].length) { del = true; typed.textContent = roles[ri]; return setTimeout(typeLoop, 1800); } }
+    typed.textContent = roles[ri].slice(0, Math.max(ci, 0));
+    setTimeout(typeLoop, del ? 35 : 70);
+  };
+  const pio = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { prof.classList.add('in'); runCounters(); if (!reduce) setTimeout(typeLoop, 2200); pio.disconnect(); } });
+  }, { threshold: 0.25 });
+  pio.observe(prof);
 </script>
 </body>
 </html>
